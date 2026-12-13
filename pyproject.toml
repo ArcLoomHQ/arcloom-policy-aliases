@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arcloom-policy-aliases"
+version = "0.1.0"
+description = "Policy search provider with alias expansion for ArcLoom."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "arcloom>=0.1,<0.2",
+    "arcloom-policy-basic>=0.1,<0.2",
+]
+
+[project.entry-points."arcloom.plugins"]
+policy-aliases = "arcloom_policy_aliases:alias_provider"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["arcloom_policy_aliases"]
